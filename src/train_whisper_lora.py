@@ -2,7 +2,7 @@
 
 Only the low-rank adapter matrices are trained: for whisper-small with r=32 on
 all attention and feed-forward projections that is 12.98M parameters (5.1% of
-254.7M); the 241.7M base weights stay frozen. This fits a free Colab T4
+254.7M); the 241.7M base weights stay frozen. This fits a free T4 GPU (Colab or Kaggle)
 (16 GB) and gives a ~52 MB adapter that can be committed to GitHub and pushed
 to the Hugging Face Hub.
 
