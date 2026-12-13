@@ -1,0 +1,66 @@
+{
+  "system": "mms_zero",
+  "label": "facebook/mms-1b-all [luo] (zero-shot)",
+  "split": "test",
+  "wer": 0.2653,
+  "cer": 0.0634,
+  "sub_rate": 0.1866,
+  "del_rate": 0.0378,
+  "ins_rate": 0.0409,
+  "ref_words": 5922,
+  "utterances": 254,
+  "wer_ci95": [
+    0.2474,
+    0.2847
+  ],
+  "audio_hours": 0.956,
+  "rtf": 0.0127,
+  "device": "cuda",
+  "exact_match_rate": 0.0197,
+  "breakdown": {
+    "type": {
+      "read": {
+        "wer": 0.2653,
+        "cer": 0.0634,
+        "sub_rate": 0.1866,
+        "del_rate": 0.0378,
+        "ins_rate": 0.0409,
+        "ref_words": 5922,
+        "utterances": 254
+      }
+    },
+    "dialect": {
+      "unknown": {
+        "wer": 0.2653,
+        "cer": 0.0634,
+        "sub_rate": 0.1866,
+        "del_rate": 0.0378,
+        "ins_rate": 0.0409,
+        "ref_words": 5922,
+        "utterances": 254
+      }
+    },
+    "domain": {
+      "wikipedia": {
+        "wer": 0.2653,
+        "cer": 0.0634,
+        "sub_rate": 0.1866,
+        "del_rate": 0.0378,
+        "ins_rate": 0.0409,
+        "ref_words": 5922,
+        "utterances": 254
+      }
+    },
+    "gender": {
+      "female": {
+        "wer": 0.2653,
+        "cer": 0.0634,
+        "sub_rate": 0.1866,
+        "del_rate": 0.0378,
+        "ins_rate": 0.0409,
+        "ref_words": 5922,
+        "utterances": 254
+      }
+    }
+  }
+}

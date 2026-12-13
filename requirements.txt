@@ -1,0 +1,20 @@
+# Tested with Python 3.13 (CPU smoke test) — works on Google Colab (Python 3.12, CUDA).
+# torch is not pinned: use the build already installed on Colab / your CUDA version.
+torch>=2.4
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+huggingface_hub>=0.30
+tokenizers>=0.21
+jiwer==4.0.0
+soundfile>=0.12
+librosa>=0.10
+numpy>=1.26
+pandas>=2.2
+pyyaml>=6.0
+matplotlib>=3.8
+tabulate>=0.9
+sentencepiece>=0.2      # NLLB tokenizer (translation in the demo)
+gradio>=5.0             # demo app
+pytest>=8.0             # tests

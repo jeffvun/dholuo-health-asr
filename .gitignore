@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+.env
+
+# decoded audio is large and re-creatable with src/data_prep.py
+data/raw/**/*.wav
+data/raw/train/
+data/raw/validation/
+data/raw/test/
+
+# training checkpoints (keep only the final adapter/processor)
+models/**/checkpoints/
+models/**/merged/
+*.bin
+!models/**/adapter/*.bin
+
+# FLEURS download (re-created by python -m src.fetch_fleurs)
+data/raw/fleurs_luo/extracted/
+*.tar.gz
+*.part

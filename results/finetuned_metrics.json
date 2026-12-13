@@ -1,0 +1,66 @@
+{
+  "system": "finetuned",
+  "label": "openai/whisper-small + LoRA (fine-tuned)",
+  "split": "test",
+  "wer": 0.2958,
+  "cer": 0.0814,
+  "sub_rate": 0.2033,
+  "del_rate": 0.0324,
+  "ins_rate": 0.0601,
+  "ref_words": 5922,
+  "utterances": 254,
+  "wer_ci95": [
+    0.2764,
+    0.3159
+  ],
+  "audio_hours": 0.956,
+  "rtf": 0.0087,
+  "device": "cuda",
+  "exact_match_rate": 0.0157,
+  "breakdown": {
+    "type": {
+      "read": {
+        "wer": 0.2958,
+        "cer": 0.0814,
+        "sub_rate": 0.2033,
+        "del_rate": 0.0324,
+        "ins_rate": 0.0601,
+        "ref_words": 5922,
+        "utterances": 254
+      }
+    },
+    "dialect": {
+      "unknown": {
+        "wer": 0.2958,
+        "cer": 0.0814,
+        "sub_rate": 0.2033,
+        "del_rate": 0.0324,
+        "ins_rate": 0.0601,
+        "ref_words": 5922,
+        "utterances": 254
+      }
+    },
+    "domain": {
+      "wikipedia": {
+        "wer": 0.2958,
+        "cer": 0.0814,
+        "sub_rate": 0.2033,
+        "del_rate": 0.0324,
+        "ins_rate": 0.0601,
+        "ref_words": 5922,
+        "utterances": 254
+      }
+    },
+    "gender": {
+      "female": {
+        "wer": 0.2958,
+        "cer": 0.0814,
+        "sub_rate": 0.2033,
+        "del_rate": 0.0324,
+        "ins_rate": 0.0601,
+        "ref_words": 5922,
+        "utterances": 254
+      }
+    }
+  }
+}

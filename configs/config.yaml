@@ -1,0 +1,76 @@
+# ---------------------------------------------------------------------------
+# Dholuo Health ASR — central configuration
+# Every script reads this file; command-line flags override individual values.
+# ---------------------------------------------------------------------------
+project: dholuo-health-asr
+seed: 42
+
+data:
+  # Primary source: Google FLEURS – Luo (Kenya), CC BY 4.0, fetched by src/fetch_fleurs.py
+  # into a CSV manifest. Alternative: AfriVoices-KE Dholuo on the Hub (gated; set source: hf).
+  source: csv                     # csv | hf
+  hf_dataset: Anv-ke/Dholuo
+  hf_config: null                 # set if the dataset exposes named configs
+  streaming: true                 # stream so we only download the hours we keep
+  splits:                         # our split name -> dataset split name
+    train: train
+    validation: dev
+    test: dev_test                # official "test" is held out for leaderboards
+  csv_manifest: data/raw/fleurs_luo/manifest.csv   # source=csv (columns: audio_path,text[,split,speaker,gender,dialect,type,domain])
+  use_types: [scripted, unscripted, read]   # AfriVoices-KE uses scripted/unscripted; FLEURS is read speech
+  hours_cap:                      # upper limits; FLEURS Luo is smaller than these, so all of it is used
+    train: 30.0
+    validation: 3.0
+    test: 5.0
+  min_duration: 1.0               # seconds
+  max_duration: 30.0              # Whisper's 30 s input window
+  max_label_tokens: 440           # Whisper decoder limit is 448
+  sampling_rate: 16000
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+model:
+  base: openai/whisper-small      # 244M parameters
+  # Whisper has no Dholuo language token. We reuse the Swahili token as a
+  # "proxy" prefix (geographically and lexically closest supported language);
+  # fine-tuning re-purposes it for Dholuo.
+  language_proxy: swahili
+  task: transcribe
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, out_proj, fc1, fc2]
+
+training:
+  output_dir: models/whisper-small-dholuo-lora
+  per_device_train_batch_size: 16
+  per_device_eval_batch_size: 16
+  gradient_accumulation_steps: 1
+  learning_rate: 5.0e-4         # 1e-3 diverged (loss spike at step ~300) on Kaggle; 5e-4 is stable
+  warmup_steps: 200
+  max_steps: 2000
+  eval_steps: 250
+  save_steps: 250
+  logging_steps: 25
+  eval_max_samples: 300           # subsample validation during training for speed
+  fp16: true
+  gradient_checkpointing: true
+  generation_max_length: 225
+  push_to_hub: false
+  hub_model_id: null              # e.g. jeffvun/whisper-small-dholuo-lora
+
+evaluation:
+  results_dir: results
+  batch_size: 16
+  bootstrap_samples: 1000
+  mms_model: facebook/mms-1b-all
+  mms_batch_size: 4
+  mms_lang: luo
+
+demo:
+  translate: true
+  nllb_model: facebook/nllb-200-distilled-600M
+  nllb_src: luo_Latn
+  nllb_targets: {Swahili: swh_Latn, English: eng_Latn}

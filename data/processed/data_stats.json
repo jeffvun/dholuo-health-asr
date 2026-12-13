@@ -1,0 +1,108 @@
+{
+  "train": {
+    "rows_seen": 2384,
+    "clips_kept": 2299,
+    "hours_kept": 9.17,
+    "dropped": {
+      "too_long": 85
+    },
+    "speakers": 2299,
+    "mean_duration_s": 14.36,
+    "mean_words": 22.54,
+    "vocab_size": 6414,
+    "by_type": {
+      "read": 2299
+    },
+    "by_dialect": {
+      "unknown": 2299
+    },
+    "by_domain": {
+      "wikipedia": 2299
+    },
+    "by_gender": {
+      "female": 1385,
+      "male": 914
+    }
+  },
+  "validation": {
+    "rows_seen": 102,
+    "clips_kept": 101,
+    "hours_kept": 0.361,
+    "dropped": {
+      "too_long": 1
+    },
+    "speakers": 101,
+    "mean_duration_s": 12.85,
+    "mean_words": 22.1,
+    "vocab_size": 827,
+    "by_type": {
+      "read": 101
+    },
+    "by_dialect": {
+      "unknown": 101
+    },
+    "by_domain": {
+      "wikipedia": 101
+    },
+    "by_gender": {
+      "female": 101
+    }
+  },
+  "test": {
+    "rows_seen": 256,
+    "clips_kept": 254,
+    "hours_kept": 0.956,
+    "dropped": {
+      "too_long": 2
+    },
+    "speakers": 254,
+    "mean_duration_s": 13.55,
+    "mean_words": 23.31,
+    "vocab_size": 1709,
+    "by_type": {
+      "read": 254
+    },
+    "by_dialect": {
+      "unknown": 254
+    },
+    "by_domain": {
+      "wikipedia": 254
+    },
+    "by_gender": {
+      "female": 254
+    }
+  },
+  "speaker_overlap": {
+    "train&validation": 0,
+    "test&train": 0,
+    "test&validation": 0
+  },
+  "config": {
+    "source": "csv",
+    "hf_dataset": "Anv-ke/Dholuo",
+    "hf_config": null,
+    "streaming": true,
+    "splits": {
+      "train": "train",
+      "validation": "dev",
+      "test": "dev_test"
+    },
+    "csv_manifest": "data/raw/fleurs_luo/manifest.csv",
+    "use_types": [
+      "scripted",
+      "unscripted",
+      "read"
+    ],
+    "hours_cap": {
+      "train": 30.0,
+      "validation": 3.0,
+      "test": 5.0
+    },
+    "min_duration": 1.0,
+    "max_duration": 30.0,
+    "max_label_tokens": 440,
+    "sampling_rate": 16000,
+    "raw_dir": "data/raw",
+    "processed_dir": "data/processed"
+  }
+}
