@@ -95,20 +95,20 @@ Metrics on the held-out speaker-disjoint test set, after the same normalisation 
 
 Results are written to `results/summary.md` and `results/figures/`.
 
-## 6. Results (run of 13 Dec 2026, Colab T4)
+## 6. Results (final run of 13 Dec 2026, Kaggle T4)
 
 Test set: FLEURS Luo `test`, 254 clips (0.96 h) of sentences never seen in training.
 
 | System | WER (%) | WER 95% CI | CER (%) | Sub / Del / Ins (%) | RTF |
 |---|---|---|---|---|---|
-| MMS-1B-all + `luo` adapter (zero-shot) | 26.56 | 24.8–28.5 | 6.35 | 18.7 / 3.8 / 4.1 | 0.012 |
-| Whisper-small (zero-shot) | 94.07 | 88.1–101.8 | 35.30 | 68.6 / 12.3 / 13.1 | 0.015 |
-| **Whisper-small + LoRA (ours)** | **29.45** | **27.5–31.5** | **8.45** | 20.3 / 3.1 / 6.1 | 0.011 |
+| MMS-1B-all + `luo` adapter (zero-shot) | 26.53 | 24.7–28.5 | 6.34 | 18.7 / 3.8 / 4.1 | 0.013 |
+| Whisper-small (zero-shot) | 94.07 | 88.1–101.8 | 35.30 | 68.6 / 12.3 / 13.1 | 0.012 |
+| **Whisper-small + LoRA (ours)** | **29.58** | **27.6–31.6** | **8.14** | 20.3 / 3.2 / 6.0 | 0.009 |
 
-* Fine-tuning cut Whisper-small's WER by **69% relative** (94.1% → 29.5%).
+* Fine-tuning cut Whisper-small's WER by **69% relative** (94.1% → 29.6%).
 * MMS-1B-all is still ~3 points better. It is 4× larger, and its fine-tuning data includes FLEURS.
-* Training: 2,000 steps in 1 h 56 min. The best checkpoint was step 1,750, with validation WER 28.85% (39.3% at step 250).
-* Most frequent errors are spelling and word-split variants: *kuom/kwom*, *e/ei*, *mag/mar*, *kaa/ka*, *oknyal/nyal*. That is why CER (8.5%) is much lower than WER.
+* Training: 2,000 steps at LR 5e-4 in 1 h 50 min. Validation WER fell steadily from 37.4% (step 250) to 28.2% (step 2,000, best checkpoint). An earlier attempt at LR 1e-3 diverged at step ~300.
+* Most frequent errors are spelling and word-split variants: *kwom/kuom*, *mag/mar*, *kwonde/kuonde*, *jii/ji*, *e/ei*. That is why CER (8.1%) is much lower than WER.
 * The FLEURS Luo validation and test sets contain only women's voices, so accuracy on men's voices is untested.
 
 Full outputs: `results/summary.md`, `results/*_metrics.json`, `results/*_predictions.csv`, `results/top_confusions.csv`, `results/figures/`.
