@@ -209,7 +209,7 @@ tx(s, [
   tx(s, b, { x: 6.2, y: y + 0.12, w: 1.6, h: 0.7, fontSize: 26, bold: true, color: C.accent1, valign: "middle", fontFace: THEME.headFontFace });
   tx(s, l, { x: 7.8, y: y + 0.12, w: 1.6, h: 0.7, fontSize: 13, valign: "middle" });
 });
-tx(s, "r 32 · α 64 · dropout 0.05 · AdamW 1e-3 · warm-up 200 · batch 16 · 2,000 steps · fp16 · best checkpoint by validation WER (every 250 steps)", { x: 0.5, y: 4.6, w: 9, h: 0.35, fontSize: 12, color: C.accent4 });
+tx(s, "r 32 · α 64 · dropout 0.05 · AdamW 5e-4 · warm-up 200 · batch 16 · 2,000 steps · fp16 · best checkpoint by validation WER (every 250 steps)", { x: 0.5, y: 4.6, w: 9, h: 0.35, fontSize: 12, color: C.accent4 });
 
 // ------------------------------------------------------------------ 8. architecture
 s = content("From corpus to transcript on a health worker's phone", "Method");
@@ -229,13 +229,13 @@ s.addTable([
   ["CER", "Character errors; fair to spelling variation"],
   ["S / D / I rates", "Mishears, skips or invents words"],
   ["95% bootstrap CI", "Whether gaps between systems are real"],
-  ["WER by gender", "Female vs male speakers"],
+  ["Top confusions", "Which words the model mixes up most"],
   ["Real-time factor", "Fast enough for live use"],
 ], { objectName: "metrics-table", x: 4.8, y: 1.3, w: 4.7, colW: [1.6, 3.1], fontSize: 12, color: C.text1, border: { type: "solid", pt: 0.5, color: "C9D6DB" }, margin: 0.06, valign: "middle" });
 
 // ------------------------------------------------------------------ 10. results
 pres.addSection({ title: "Results" });
-s = content(HAVE ? `Fine-tuned model: ${pct(ft.wer)} WER on unseen speakers` : "Results: comparison of the three systems", "Results");
+s = content(HAVE ? `Fine-tuned model: ${pct(ft.wer)} WER on unseen sentences` : "Results: comparison of the three systems", "Results");
 if (HAVE) {
   const rows = summary;
   s.addChart(pres.charts.BAR, [
